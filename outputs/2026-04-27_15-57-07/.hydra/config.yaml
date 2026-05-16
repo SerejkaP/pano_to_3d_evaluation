@@ -1,0 +1,29 @@
+model:
+  name: without_empty_boundary_bilateral
+  save_name: without_empty_boundary_bilateral
+  params:
+    dap_weights_path: /mnt/e/3D/checkpoints/seg_dap_adapter/best.pth
+    dap_depth_scale: 100
+    dap_num_passes: 2
+    with_empty_depth: false
+    use_boundary_correction: true
+    use_bilateral_correction: true
+dataset:
+  name: ob3d
+  path: /mnt/e/3D/experiments/test/ob3d
+  restricted_data_path: /mnt/e/3D/experiments/test/ob3d/restricted_files.txt
+  pano_width: 1600
+  pano_height: 800
+  tile_size: 400
+generation_iters: 1
+save_path: /mnt/e/eval_test
+splits_path: /mnt/e/3D/pano_to_3d/experiments/splits
+generate: true
+remove_generate: false
+remove_renders: false
+tensorboard:
+  enabled: true
+  log_dir: null
+  flush_secs: 30
+  log_images: true
+  max_images_per_scene: 5
